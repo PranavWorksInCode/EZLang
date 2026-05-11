@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EZLang - The Kid-Friendly C++</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Fira+Code:wght@400;600&family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Blockly CDN -->
+    <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+    <script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="logo">
+                <span class="logo-icon">🚀</span>
+                <h1>EZLang</h1>
+            </div>
+            <div class="toolbar">
+                <button id="btn-transpile" class="btn primary" title="Translate Blocks to C++">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    See C++ Code
+                </button>
+                <button id="btn-run" class="btn success" title="Simulate running the program">
+                    <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+                    Run It!
+                </button>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <!-- Sidebar Tutorial -->
+            <aside class="tutorial-sidebar">
+                <div class="tutorial-header">
+                    <h2>📚 Dictionary</h2>
+                    <p>Click any block to learn about it!</p>
+                </div>
+                <div id="tutorial-content" class="tutorial-content">
+                    <div class="empty-state">
+                        <span style="font-size: 3rem;">🤔</span>
+                        <p>Drag a block from the toolbox or click on one to see its secret meaning!</p>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Blockly Workspace -->
+            <section class="editor-pane">
+                <div id="blocklyDiv" style="height: 100%; width: 100%;"></div>
+            </section>
+
+            <div class="resizer"></div>
+
+            <!-- Output / Terminal -->
+            <section class="output-pane">
+                <div class="tabs">
+                    <button class="tab active" data-target="cpp-output">⚙️ C++ Code</button>
+                    <button class="tab" data-target="console-output">💻 Console</button>
+                </div>
+                
+                <div class="tab-content active" id="cpp-output">
+                    <pre><code id="cpp-code">// Your compiled C++ will appear here</code></pre>
+                </div>
+
+                <div class="tab-content" id="console-output">
+                    <div class="console">
+                        <div class="console-header">Terminal</div>
+                        <div id="console-body" class="console-body">
+                            <span class="system-msg">Ready to run...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Blockly Toolbox XML Definition -->
+    <xml xmlns="https://developers.google.com/blockly/xml" id="toolbox" style="display: none">
+        <category name="🌟 Starting" colour="#5b67a5">
+            <block type="ez_main"></block>
+        </category>
+        <category name="💬 Actions" colour="#5ba58c">
+            <block type="ez_say">
+                <value name="TEXT">
+                    <block type="text"><field name="TEXT">Hello World!</field></block>
+                </value>
+            </block>
+        </category>
+        <category name="📦 Variables" colour="#a55b80">
+            <block type="ez_number_decl"></block>
+            <block type="ez_text_decl"></block>
+            <block type="ez_assign"></block>
+            <block type="ez_var_get"></block>
+        </category>
+        <category name="🧩 Math & Text" colour="#5b80a5">
+            <block type="ez_math_op"></block>
+            <block type="ez_text_join"></block>
+            <block type="ez_text_length"></block>
+            <block type="ez_text_case"></block>
+            <block type="ez_text_char_at"></block>
+            <block type="text"></block>
+            <block type="math_number"></block>
+        </category>
+    </xml>
+    
+    <script src="transpiler.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
