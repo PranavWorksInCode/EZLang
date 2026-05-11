@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Transpile & Run Logic ---
     function updateCppCode() {
-        const includes = "#include <iostream>\n#include <string>\n\n";
+        const includes = "#include <iostream>\n#include <string>\n#include <vector>\n#include <list>\n\n";
         const cpp = Blockly.CPP.workspaceToCode(workspace);
         cppOutput.textContent = includes + cpp;
     }
